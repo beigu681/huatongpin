@@ -1,0 +1,200 @@
+/* 画同频 · 游戏页面专用样式（基础样式沿用 styles.css 的设计系统） */
+.tag-life { background: #e6f1e2; }
+.tag-food { background: #ffe0d5; }
+.tag-animal { background: #fff0bf; }
+.tag-nature { background: #e4e9ff; }
+.tag-action { background: #dcf0ef; }
+.tag-idiom { background: #ffe6b8; }
+
+/* ---------- 游戏页（作画 / 猜画） ---------- */
+.draw-main { flex: 1; padding: 10px 20px 14px; }
+.round-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+.role-chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px;
+  border: 1.5px solid var(--ink); border-radius: 999px; font-size: 12px; font-weight: 800;
+  line-height: 1.4; letter-spacing: .03em; box-shadow: 0 2px 0 var(--ink); white-space: nowrap;
+}
+.role-chip .ico { width: 14px; height: 14px; }
+.role-drawer { background: var(--butter); }
+.role-guesser { background: var(--lilac-soft); }
+.timer-row { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+.timer-pill {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 5px 9px;
+  border: 1.5px solid var(--ink); border-radius: 999px; background: var(--white);
+  color: var(--ink); font-size: 12px; line-height: 1.4; font-weight: 750; box-shadow: 0 2px 0 var(--ink);
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.timer-pill .ico { width: 14px; height: 14px; }
+.timer-seconds { font-family: var(--serif); font-size: 16px; font-weight: 900; }
+.timer-track { width: 44px; height: 5px; overflow: hidden; border-radius: 999px; background: rgba(51, 35, 44, .12); }
+.timer-fill { display: block; height: 100%; width: 100%; border-radius: 999px; background: var(--coral); transition: width .2s linear; }
+.timer-pill.is-low { background: #ffe2d8; border-color: #a8422f; color: #8a2e1f; }
+.timer-pill.is-low .timer-fill { background: #b5432d; }
+.drawer-note { margin-left: auto; overflow: hidden; color: var(--muted); font-size: 11.5px; line-height: 1.5; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.drawer-note b { color: #4a363e; font-weight: 750; }
+
+.word-card {
+  padding: 10px 15px 12px; border: 2.5px solid var(--ink); border-radius: 20px;
+  background: var(--butter); box-shadow: 0 4px 0 var(--ink);
+}
+.word-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.word-hint { flex: none; color: #705533; font-size: 11px; line-height: 1.5; font-weight: 700; white-space: nowrap; }
+.secret-word {
+  display: block; margin-top: 1px; color: var(--ink); font-family: var(--serif);
+  font-size: 35px; font-weight: 900; line-height: 1.25; letter-spacing: .035em;
+}
+.word-tip { margin-top: 2px; color: #64482b; font-size: 12px; line-height: 1.55; font-weight: 600; }
+.hint-card {
+  padding: 10px 14px 11px; border: 1.5px dashed rgba(51, 35, 44, .32); border-radius: 18px;
+  background: rgba(255, 252, 246, .74);
+}
+.hint-card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.hint-label { padding: 2px 8px; border-radius: 999px; background: var(--lilac-soft); color: #4c3c70; font-size: 11px; line-height: 1.6; font-weight: 800; letter-spacing: .03em; white-space: nowrap; }
+.hint-text { font-family: var(--serif); font-size: 19px; line-height: 1.4; font-weight: 900; }
+.hint-tip { margin-top: 4px; color: #685258; font-size: 12.5px; line-height: 1.58; font-weight: 600; }
+
+.board-card {
+  margin-top: 10px; overflow: hidden; border: 2.5px solid var(--ink); border-radius: 22px;
+  background: var(--white); box-shadow: 0 4px 0 var(--ink);
+}
+.board-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px 5px; line-height: 1.5; }
+.board-label { display: inline-flex; align-items: center; gap: 5px; color: #49363e; font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+.board-label .ico { width: 14px; height: 14px; }
+.board-note { color: #8f7b81; font-size: 10.5px; font-weight: 550; text-align: right; }
+.canvas-wrap { padding: 0 8px 8px; }
+.draw-canvas {
+  display: block; width: 100%; aspect-ratio: 1 / 1; border: 1.5px solid rgba(51, 35, 44, .2);
+  border-radius: 15px; background: #fffdf8; touch-action: none; cursor: crosshair;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.draw-canvas.is-locked { cursor: default; pointer-events: none; }
+.draw-canvas.is-readonly { cursor: default; pointer-events: none; }
+
+.guess-feed { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 9px; line-height: 1.4; }
+.feed-label { flex: none; color: #958187; font-size: 10.5px; font-weight: 650; }
+.feed-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 1px solid rgba(51, 35, 44, .18);
+  border-radius: 999px; background: rgba(255, 252, 246, .78); color: #6d5860; font-size: 11px; font-weight: 650; line-height: 1.5;
+}
+.feed-chip b { color: #4a373f; font-weight: 800; }
+.feed-chip.is-wrong::after { content: "×"; margin-left: 1px; color: #b4523f; font-size: 13px; font-weight: 900; }
+
+.draw-tools {
+  display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding: 9px 10px;
+  border: 1.5px solid rgba(51, 35, 44, .23); border-radius: 18px; background: rgba(255, 252, 246, .8);
+}
+.tool-row { display: flex; align-items: center; gap: 5px; }
+.tool-spacer { flex: 1; min-width: 2px; }
+.color-btn {
+  width: 30px; height: 30px; flex: none; display: grid; place-items: center; border: 1.5px solid rgba(51, 35, 44, .22);
+  border-radius: 50%; background: var(--white); transition: transform .1s ease, box-shadow .1s ease, border-color .1s ease;
+}
+.color-btn i { display: block; width: 19px; height: 19px; border: 1px solid rgba(51, 35, 44, .22); border-radius: 50%; }
+.color-btn.active { border-color: var(--ink); background: var(--white); box-shadow: 0 0 0 2px var(--butter); transform: translateY(-1px); }
+.tool-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: none; min-height: 34px;
+  padding: 0 10px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--white);
+  color: var(--ink); font-size: 11.5px; line-height: 1.4; font-weight: 750; white-space: nowrap;
+  transition: transform .1s ease, background .12s ease, color .12s ease;
+}
+.tool-btn:active { transform: translateY(1px); }
+.tool-btn.active { background: var(--ink); color: var(--white); }
+.tool-btn:disabled { opacity: .42; cursor: not-allowed; transform: none; }
+.tool-btn .ico { width: 15px; height: 15px; }
+.size-btn { width: 36px; height: 34px; min-height: 34px; padding: 0; border-radius: 11px; }
+.size-btn.active { background: var(--ink); }
+.size-btn i { display: block; border-radius: 50%; background: var(--ink); }
+.size-btn.active i { background: var(--white); }
+.size-btn[data-size="8"] i { width: 5px; height: 5px; }
+.size-btn[data-size="16"] i { width: 9px; height: 9px; }
+.size-btn[data-size="28"] i { width: 14px; height: 14px; }
+
+.guess-panel { margin-top: 10px; }
+.guess-row { display: flex; align-items: stretch; gap: 8px; }
+.guess-input {
+  flex: 1; min-width: 0; height: 51px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 16px;
+  background: var(--white); color: var(--ink); font-size: 17px; font-weight: 750; line-height: 1.5;
+  outline: none; -webkit-appearance: none; appearance: none;
+}
+.guess-input::placeholder { color: rgba(51, 35, 44, .38); font-size: 14px; font-weight: 550; }
+.guess-input:focus { background: var(--paper); box-shadow: 0 0 0 3px rgba(242, 107, 80, .24); }
+.guess-btn { flex: none; min-height: 51px; padding: 0 19px; border-width: 2px; border-radius: 16px; font-size: 17px; box-shadow: 0 3px 0 var(--ink); }
+.guess-btn .ico { width: 18px; height: 18px; }
+.guess-help { margin-top: 6px; color: #907c82; font-size: 11px; line-height: 1.55; text-align: center; font-weight: 550; }
+.skip-row { display: flex; justify-content: center; margin-top: 8px; }
+.skip-btn {
+  padding: 4px 10px; color: #927d82; font-size: 12px; line-height: 1.5; font-weight: 650;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.skip-btn:active { opacity: .65; }
+
+/* ---------- 揭晓页 ---------- */
+.reveal { flex: 1; padding: 18px 20px 8px; }
+.reveal-stage { margin-top: 14px; display: flex; align-items: stretch; gap: 12px; padding: 11px; border: 2px solid var(--ink); border-radius: 22px; background: var(--white); box-shadow: 0 4px 0 rgba(51, 35, 44, .18); }
+.reveal-art { flex: 0 1 45%; min-width: 118px; max-width: 190px; }
+.reveal-art-frame { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border: 1.5px solid rgba(51, 35, 44, .22); border-radius: 14px; background: #fffdf8; line-height: 0; }
+.reveal-art-frame canvas { display: block; width: 100%; height: 100%; }
+.reveal-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.reveal-info .tag-chip { margin-bottom: 7px; padding: 4px 9px; font-size: 11px; }
+.reveal-label { color: #8c777d; font-size: 11px; line-height: 1.5; font-weight: 700; letter-spacing: .05em; }
+.answer-word { margin-top: 1px; color: var(--ink); font-family: var(--serif); font-size: clamp(26px, 7.2vw, 34px); line-height: 1.25; font-weight: 900; letter-spacing: .02em; word-break: break-word; }
+.reveal-hint { margin-top: 7px; color: #725d63; font-size: 12px; line-height: 1.6; font-weight: 550; }
+.reveal-by { margin-top: 8px; color: #8a757b; font-size: 11px; line-height: 1.55; font-weight: 600; }
+.chat-idea { margin-top: 11px; padding: 11px 14px; border: 1.5px solid rgba(51, 35, 44, .2); border-radius: 17px; background: rgba(255, 252, 246, .76); }
+.chat-idea .card-label { color: #6c5696; }
+.chat-idea p { margin-top: 4px; color: #49373f; font-size: 14px; line-height: 1.65; font-weight: 650; }
+
+/* ---------- 画展结果页 ---------- */
+.gallery-card { margin-top: 16px; }
+.gallery-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.gallery-title { display: flex; align-items: center; gap: 6px; font-family: var(--serif); font-size: 21px; line-height: 1.35; font-weight: 900; letter-spacing: -.01em; }
+.gallery-title .ico { width: 18px; height: 18px; color: var(--coral-dark); }
+.gallery-sub { color: var(--muted); font-size: 10.5px; line-height: 1.5; font-weight: 600; text-align: right; white-space: nowrap; }
+.gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gallery-item { min-width: 0; padding: 7px 7px 8px; border: 2px solid var(--ink); border-radius: 18px; background: var(--white); box-shadow: 0 3px 0 var(--ink); }
+.gallery-frame { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border: 1px solid rgba(51, 35, 44, .2); border-radius: 11px; background: #fffdf8; line-height: 0; }
+.gallery-frame canvas { display: block; width: 100%; height: 100%; }
+.gallery-caption { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-top: 6px; }
+.gallery-word { min-width: 0; overflow: hidden; color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.4; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
+.gallery-badge { flex: none; color: #2b7554; font-size: 10.5px; line-height: 1.4; font-weight: 750; white-space: nowrap; }
+.gallery-badge.miss { color: #9a5a46; }
+.gallery-meta { margin-top: 1px; overflow: hidden; color: #978389; font-size: 10.5px; line-height: 1.45; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
+.gallery-foot { margin-top: 10px; color: #8d787e; font-size: 11.5px; line-height: 1.65; text-align: center; font-weight: 550; }
+.recap-a .recap-word { color: #49373e; font-weight: 800; }
+
+/* ---------- 小屏优化 ---------- */
+@media (max-width: 359px) {
+  .draw-main, .reveal { padding-left: 14px; padding-right: 14px; }
+  .draw-main { padding-top: 8px; }
+  .round-top { margin-bottom: 7px; }
+  .timer-row { margin-bottom: 7px; }
+  .secret-word { font-size: 30px; }
+  .word-card { padding-left: 12px; padding-right: 12px; }
+  .hint-text { font-size: 17px; }
+  .hint-tip { font-size: 12px; }
+  .board-top { padding-left: 10px; padding-right: 10px; }
+  .canvas-wrap { padding-left: 6px; padding-right: 6px; padding-bottom: 6px; }
+  .draw-tools { padding: 7px 7px; gap: 6px; margin-top: 8px; }
+  .tool-row { gap: 3px; }
+  .color-btn { width: 26px; height: 26px; }
+  .color-btn i { width: 17px; height: 17px; }
+  .tool-btn { min-height: 32px; padding: 0 8px; font-size: 11px; }
+  .size-btn { width: 32px; }
+  .guess-input { height: 48px; padding: 0 11px; font-size: 16px; }
+  .guess-btn { min-height: 48px; padding: 0 15px; }
+  .reveal-stage { gap: 9px; padding: 9px; }
+  .reveal-art { min-width: 106px; }
+  .gallery-grid { gap: 8px; }
+  .gallery-item { padding: 6px 6px 7px; border-radius: 16px; }
+  .gallery-word { font-size: 15px; }
+  .gallery-title { font-size: 19px; }
+  .record-hearts { gap: 2px; }
+  .heart-icon { width: 16px; height: 16px; }
+  .drawer-note { font-size: 10.5px; }
+  .timer-track { width: 34px; }
+}
+@media (max-height: 700px) {
+  .word-card { padding-top: 8px; padding-bottom: 9px; }
+  .secret-word { font-size: 31px; }
+  .word-tip { margin-top: 0; }
+}

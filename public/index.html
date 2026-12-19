@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff6e8">
+  <meta name="description" content="画同频：不用共用手机的双人你画我猜。你画几笔，TA 来猜；生活小物、美食、成语都能画，两台手机实时同步。">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:title" content="画同频｜双人你画我猜">
+  <meta property="og:description" content="你画几笔，TA 来猜。两台手机、实时同步的双人你画我猜。">
+  <meta property="og:type" content="website">
+  <title>画同频｜双人你画我猜</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/draw.css">
+  <script defer src="/words.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div id="net-root" aria-live="polite"></div>
+    <div id="screen-root">
+      <div class="screen screen-boot">
+        <div class="boot">
+          <strong>画同频</strong>
+          <span>正在铺好画纸…</span>
+        </div>
+      </div>
+    </div>
+    <div id="layer-root"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <noscript>
+    <p style="padding:24px;text-align:center;font-family:sans-serif;">这个小游戏需要开启 JavaScript 才能玩哦。</p>
+  </noscript>
+</body>
+</html>

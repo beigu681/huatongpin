@@ -1,0 +1,15 @@
+{
+  "name": "huatongpin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "画同频：不用共用手机的双人你画我猜（生活小物、美食、成语混合题库，两台手机实时同步）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test test/server.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
