@@ -6,6 +6,17 @@
 
 题库不是只有小动物：**生活小物、美食、动物、自然想象、动作现场，还有带白话提示的成语**。每局从 4 个不同类别各抽一个词，重玩会避开最近出现过的词。
 
+## 在线地址（永久固定）
+
+**https://huatongpin-production.up.railway.app**
+
+- 源码仓库：[beigu681/huatongpin](https://github.com/beigu681/huatongpin)
+- 托管：Railway（EU West，单实例，Dockerfile 自动构建）；已在服务设置里打开 **Serverless**：无访问 5–10 分钟后自动休眠，下一次打开会自动唤醒（首次唤醒约 10–30 秒）。有人开着页面时 SSE 每 15 秒有心跳/落笔流量，不会在游戏中途睡着。
+- 费用：Railway 新账号前 30 天是 Trial（$5 一次性额度，免卡）。**到期后**打开 <https://railway.com/workspace/plans>，滑到 Hobby/Pro 卡片下方点「Downgrade to Free」，再点一次 Redeploy 即可继续运行——Free 档 $0/月、每月 $5 使用额度、无需信用卡、不会过期。或者到时跟我说一声，我来点。
+- 房间数据保存在容器内存；Railway 休眠/重新部署后，进行中的旧房间会失效，重新开一局即可（历史战绩保存在各自手机里，不受影响）。
+
+线上实测截图（微信 UA，390×844）：![线上首页](preview/06-live.png)
+
 ## 预览
 
 | 首页 | 画手：词 + 提示 + 实时画板 |
@@ -72,15 +83,17 @@ npm start
 
 同一个 Wi-Fi 下临时试玩：用电脑的局域网 IP 访问 `http://<电脑IP>:8790`；两台手机都要连同一个 Wi-Fi，电脑防火墙需允许该 Node 进程入站。
 
-## 放到公网，在微信里玩
+## 怎么重新部署 / 换一台服务器
 
-微信里直接打开公网 HTTPS 地址即可，不需要公众号、JS-SDK 或小程序。项目带 [Dockerfile](Dockerfile) 和 [render.yaml](render.yaml)，可以像普通 Node 服务一样部署到 Render / Railway / Zeabur / 自己的服务器：
+微信里直接打开公网 HTTPS 地址即可，不需要公众号、JS-SDK 或小程序。当前线上版本由 Railway 从 GitHub 仓库自动构建，步骤：
 
-1. 把 `huatongpin` 文件夹里的内容放到 GitHub 仓库根目录。
-2. Render → **New → Blueprint** → 选择仓库 → **Apply**；或 New → Web Service 手动填 Build `npm install` / Start `npm start` / Health Check `/healthz`。
-3. 状态变 Live 后，在手机微信打开 `https://…onrender.com` 地址，A 创建画室，把邀请链接发给 B 即可。
+1. 把 `huatongpin` 文件夹里的内容放在 GitHub 仓库根目录（现在就是这个结构）。
+2. Railway → **New → GitHub repository** → 选仓库 → 选 **Dockerfile** 构建（会自动识别）→ 免费档 → 部署。确保实例数为 1；开启 Serverless（App Sleeping）；端口无需手填，Dockerfile 已暴露 8790，服务端读取 `PORT` 环境变量。
+3. 部署完成后在服务 **Settings → Networking** 里生成/查看 `*.up.railway.app` 域名。
 
-实时同步使用 SSE（`/api/rooms/:code/stream`），请部署为**单个常驻 Node 实例**，不要用会冻结进程的 Serverless 函数，也不要多实例扩容；房间数据在进程内存里，重启会清空。反向代理不要缓冲 SSE（服务端已返回 `X-Accel-Buffering: no` 并每 15 秒发心跳）。
+也可以部署到自己的 VPS 或其它支持 Docker 的平台：`docker build -t huatongpin . && docker run -d -p 8790:8790 --restart unless-stopped huatongpin`。项目同时保留了 [render.yaml](render.yaml) 与 [Dockerfile](Dockerfile)；Render 免费 Web Service 目前需要绑卡验证（所以线上用的是 Railway 免卡方案）。
+
+注意：实时同步使用 SSE（`/api/rooms/:code/stream`），请保持**单实例**，房间数据在进程内存里，不要多实例扩容；反向代理不要缓冲 SSE（服务端已返回 `X-Accel-Buffering: no` 并每 15 秒发心跳）。Railway 的 Serverless 休眠基于“无出站流量”，页面开着时的 SSE 心跳/笔迹事件会保持实例清醒；全员离开 5–10 分钟后休眠并清空进行中的房间，重新打开会自动唤醒。
 
 ## 接口与实现说明
 
